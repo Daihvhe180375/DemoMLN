@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhiloQuest - Khám Phá Triết Học</title>
+    <meta name="description" content="Mini game học triết học Mác-Lênin một cách thú vị và sinh động">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Background Animation -->
+        <div class="bg-animation">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+            <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+        </button>
+
+        <!-- ==================== HOME SCREEN ==================== -->
+        <section id="home-screen" class="screen active">
+            <div class="home-content">
+                <div class="logo-container">
+                    <div class="logo">
+                        <span class="logo-icon">🧠</span>
+                        <div class="logo-rings">
+                            <div class="ring ring-1"></div>
+                            <div class="ring ring-2"></div>
+                            <div class="ring ring-3"></div>
+                        </div>
+                    </div>
+                </div>
+                <h1 class="game-title">
+                    <span class="title-line">Philo</span>
+                    <span class="title-line accent">Quest</span>
+                </h1>
+                <p class="tagline">Khám phá triết học qua từng câu hỏi</p>
+                
+                <div class="home-buttons">
+                    <button id="btn-start" class="btn btn-primary btn-lg">
+                        <span class="btn-icon">▶</span>
+                        <span>Bắt Đầu</span>
+                    </button>
+                    <button id="btn-how-to-play" class="btn btn-secondary">
+                        <span class="btn-icon">❓</span>
+                        <span>Hướng Dẫn</span>
+                    </button>
+                </div>
+
+                <div class="high-score-display">
+                    <span class="high-score-label">Điểm cao nhất</span>
+                    <span id="high-score-value" class="high-score-value">0</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MODE SELECT SCREEN ==================== -->
+        <section id="mode-screen" class="screen">
+            <div class="screen-header">
+                <button id="btn-back-home" class="btn btn-icon-only btn-back">
+                    <span>←</span>
+                </button>
+                <h2>Chọn Chế Độ Chơi</h2>
+            </div>
+
+            <div class="mode-cards">
+                <div class="mode-card" data-mode="learn">
+                    <div class="mode-icon">📚</div>
+                    <h3>Learn Mode</h3>
+                    <p>Học từ từ, có giải thích chi tiết sau mỗi câu</p>
+                    <ul class="mode-features">
+                        <li>✓ Không giới hạn thời gian</li>
+                        <li>✓ Giải thích đáp án</li>
+                        <li>✓ Phù hợp người mới</li>
+                    </ul>
+                    <button class="btn btn-primary btn-select-mode">Chọn</button>
+                </div>
+
+                <div class="mode-card" data-mode="challenge">
+                    <div class="mode-icon">⚡</div>
+                    <h3>Challenge Mode</h3>
+                    <p>Thử thách bản thân với thời gian giới hạn</p>
+                    <ul class="mode-features">
+                        <li>⏱ 15 giây/câu</li>
+                        <li>🔥 Combo điểm thưởng</li>
+                        <li>🏆 Bảng xếp hạng</li>
+                    </ul>
+                    <button class="btn btn-accent btn-select-mode">Chọn</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== GAME SCREEN ==================== -->
+        <section id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="game-info">
+                    <div class="info-item">
+                        <span class="info-label">Câu hỏi</span>
+                        <span id="question-counter" class="info-value">1/10</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Điểm</span>
+                        <span id="current-score" class="info-value score">0</span>
+                    </div>
+                    <div class="info-item combo-display" id="combo-display">
+                        <span class="combo-value">🔥 x<span id="combo-count">0</span></span>
+                    </div>
+                </div>
+                <div id="timer-container" class="timer-container hidden">
+                    <div class="timer-ring">
+                        <svg viewBox="0 0 100 100">
+                            <circle class="timer-bg" cx="50" cy="50" r="45"/>
+                            <circle id="timer-progress" class="timer-progress" cx="50" cy="50" r="45"/>
+                        </svg>
+                        <span id="timer-text" class="timer-text">15</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-bar-container">
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+
+            <div class="question-container">
+                <div class="category-tag" id="category-tag">Quy luật lượng - chất</div>
+                <h2 id="question-text" class="question-text">
+                    Câu hỏi sẽ hiển thị ở đây...
+                </h2>
+            </div>
+
+            <div id="answers-container" class="answers-container">
+                <!-- Answers will be dynamically generated -->
+            </div>
+
+            <div id="explanation-container" class="explanation-container hidden">
+                <div class="explanation-header">
+                    <span id="explanation-icon" class="explanation-icon">✓</span>
+                    <span id="explanation-title">Chính xác!</span>
+                </div>
+                <p id="explanation-text" class="explanation-text"></p>
+                <button id="btn-next-question" class="btn btn-primary">
+                    Câu tiếp theo →
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== RESULT SCREEN ==================== -->
+        <section id="result-screen" class="screen">
+            <div class="result-content">
+                <div class="result-trophy" id="result-trophy">🏆</div>
+                <h2 class="result-title" id="result-title">Hoàn thành!</h2>
+                <p class="result-rank" id="result-rank">Triết gia tập sự</p>
+
+                <div class="result-stats">
+                    <div class="stat-card">
+                        <span class="stat-value" id="final-score">0</span>
+                        <span class="stat-label">Tổng điểm</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="correct-count">0</span>
+                        <span class="stat-label">Câu đúng</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="wrong-count">0</span>
+                        <span class="stat-label">Câu sai</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="max-combo">0</span>
+                        <span class="stat-label">Combo cao nhất</span>
+                    </div>
+                </div>
+
+                <div class="result-message" id="result-message">
+                    Bạn đang trên đường trở thành triết gia thực thụ!
+                </div>
+
+                <div class="result-buttons">
+                    <button id="btn-play-again" class="btn btn-primary btn-lg">
+                        <span class="btn-icon">🔄</span>
+                        <span>Chơi Lại</span>
+                    </button>
+                    <button id="btn-back-to-home" class="btn btn-secondary">
+                        <span class="btn-icon">🏠</span>
+                        <span>Về Trang Chủ</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== HOW TO PLAY MODAL ==================== -->
+        <div id="how-to-play-modal" class="modal">
+            <div class="modal-overlay"></div>
+            <div class="modal-content">
+                <button id="btn-close-modal" class="btn-close-modal">×</button>
+                <h2>Hướng Dẫn Chơi</h2>
+                
+                <div class="how-to-play-content">
+                    <div class="instruction-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Chọn chế độ chơi</h4>
+                            <p><strong>Learn Mode:</strong> Học từ từ, không giới hạn thời gian<br>
+                            <strong>Challenge Mode:</strong> Tính điểm, có giới hạn thời gian</p>
+                        </div>
+                    </div>
+                    
+                    <div class="instruction-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Trả lời câu hỏi</h4>
+                            <p>Đọc câu hỏi và chọn đáp án đúng. Mỗi câu đúng được <strong>+10 điểm</strong>.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="instruction-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Combo điểm thưởng</h4>
+                            <p>Trả lời đúng liên tiếp để nhận <strong>điểm thưởng combo</strong>! Mỗi combo tăng thêm điểm bonus.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="instruction-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Học từ giải thích</h4>
+                            <p>Sau mỗi câu (Learn Mode), bạn sẽ được xem giải thích chi tiết để hiểu rõ hơn về triết học.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scoring-info">
+                    <h4>Bảng điểm</h4>
+                    <div class="scoring-table">
+                        <div class="scoring-row">
+                            <span>Trả lời đúng</span>
+                            <span class="points">+10</span>
+                        </div>
+                        <div class="scoring-row">
+                            <span>Combo x2</span>
+                            <span class="points">+2 bonus</span>
+                        </div>
+                        <div class="scoring-row">
+                            <span>Combo x3</span>
+                            <span class="points">+4 bonus</span>
+                        </div>
+                        <div class="scoring-row">
+                            <span>Combo x5+</span>
+                            <span class="points">+8 bonus</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="btn-got-it" class="btn btn-primary">Đã hiểu!</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/questions.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
